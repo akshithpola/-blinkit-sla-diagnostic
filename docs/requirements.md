@@ -68,7 +68,7 @@ The Regional Operations Director needs to identify underperforming dark-store cl
 | Cut by | City, cluster, hour band, product category and order date |
 | Target | At least 80% compliance in every cluster and every hour band |
 | Deadline | End of the next quarter |
-| Starting point | Pending verification in Part B Task 3(a) |
+| Starting point | 79.01% SLA compliance (4,437 on-time deliveries out of 5,616 delivered orders), verified in Part B Task 3(a). |
 | Owner | Regional Operations Director |
 | Source | orders table in blinkit_sla.db |
 
@@ -80,10 +80,13 @@ Cancelled orders have NULL delivery_minutes and NULL within_sla and therefore do
 
 ### Boundary Note
 
-An order delivered in exactly 10 minutes is considered on time. Changing the rule from delivery_minutes <= 10 to delivery_minutes < 10 excludes these orders and changes the reported KPI.
+### Boundary Note
 
-The numerical comparison between these definitions will be added after Part B Task 3(a).
+The official SLA definition includes orders delivered in exactly 10 minutes. Part B Task 3(a), using `02_aggregation_joins.sql`, establishes an overall compliance of 79.01% under the `delivery_minutes <= 10` rule, compared with 57.75% under the alternative `delivery_minutes < 10` rule.
 
+The difference between the two rounded figures is 21.26 percentage points. This substantial difference demonstrates why the SLA boundary must be explicitly documented and applied consistently across SQL queries, spreadsheet formulas, dashboard views and reports.
+
+Both calculations use delivered orders only. Cancelled orders are excluded from the denominator. The official KPI remains 79.01%, measured against the target of at least 80% in every cluster and hour band.
 ## 6. Decision Log
 
 | Date | Decision | Roles involved in proposed agreement | Why it matters |
