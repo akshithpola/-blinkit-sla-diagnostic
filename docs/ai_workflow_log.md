@@ -3,34 +3,47 @@ Blinkit Delivery SLA Diagnostic – Operations Review Report
 Reporting Period: 5 October – 1 November 2026
 Region: Mumbai and Bengaluru
 Audience: Regional Operations Director
-Data Source: Simulated operational data
+Data Source: Simulated data
 
-1. Executive Summary
+1. Executive Summary and KPI Definition
 
-The delivery SLA diagnostic reveals an overall compliance rate of 79.01%, falling below the target of 80%. Compliance declined from 80.97% in the first seven days to 76.14% in the last seven days, representing a decrease of 4.83 percentage points. Additionally, 8 out of 24 cluster–hour band segments failed to meet the SLA target, indicating the need for targeted operational improvements.
+SLA compliance is the percentage of delivered orders completed within 10 minutes (delivery_minutes ≤ 10), including exactly 10 minutes. Cancelled orders are excluded from the denominator.
 
-2. Major Delivery Bottlenecks
+Overall compliance stands at 79.01%, below the 80% target. Compliance declined from 80.97% in the first seven days to 76.14% in the last seven days, a decrease of 4.83 percentage points. Eight out of 24 cluster–hour band segments failed to meet the target.
 
-Segment| Compliance| Gap from Target
-Whitefield – Lunch| 42.63%| 37.37 pp
-Andheri – Evening| 48.49%| 31.51 pp
-Koramangala – Evening| 59.54%| 20.46 pp
-Fruits & Vegetables| 62.40%| 17.60 pp
+2. Key Findings
 
-Whitefield during lunch represents the most critical delivery bottleneck, followed by Andheri and Koramangala during evening hours. Fruits & Vegetables is also a significant underperforming product category.
+Bottleneck| Compliance
+Whitefield – Lunch| 42.63%
+Andheri – Evening| 48.49%
+Koramangala – Evening| 59.54%
+Fruits & Vegetables| 62.40%
 
-Potential contributing factors include insufficient rider availability, peak-hour demand, inefficient order picking and packaging delays. These causes require further operational investigation.
+Whitefield–Lunch is the most critical segment, followed by Andheri–Evening and Koramangala–Evening. Fruits & Vegetables represents a significant category-level bottleneck.
 
-3. Recommended Operational Improvements
+3. Management Decision and Prioritized Recommendations
 
-- Targeted rider allocation: Increase or redistribute rider availability during lunch hours in Whitefield and evening hours in Andheri and Koramangala, subject to capacity analysis.
-- Demand forecasting: Use historical order volumes to optimize staffing during peak hours.
-- Picking and packaging optimization: Improve inventory placement and streamline Fruits & Vegetables order preparation.
-- Performance monitoring: Conduct weekly reviews of cluster-level and hour-band compliance.
-- Corrective action: Assign cluster managers responsibility for investigating and improving the eight underperforming segments.
+Decision: Prioritize targeted operational interventions instead of uniformly increasing rider capacity.
 
-4. Conclusion
+1. Investigate rider availability and demand during the three worst-performing cluster–hour band segments before reallocating resources.
+2. Review and optimize picking, inventory placement and packaging processes for Fruits & Vegetables.
+3. Assign cluster managers responsibility for corrective actions across all eight underperforming segments.
+4. Monitor compliance weekly against the 80% target.
 
-The analysis indicates that delivery underperformance is concentrated in specific locations, time periods and product categories. Instead of increasing riders uniformly across all clusters, management should prioritize targeted resource allocation and process improvements. Continuous monitoring and evidence-based corrective actions should support the achievement of at least 80% SLA compliance across every cluster and hour band by the end of the next quarter.
+4. Limitations and Verification
 
-Disclaimer: All findings are based on simulated data and do not represent actual Blinkit operations.
+The observed findings identify underperformance, not its causes. Rider shortages, picking delays and traffic congestion are possible explanations. However, simulated data and the absence of rider availability, picking-time and traffic measurements prevent causal conclusions.
+
+Spreadsheet statistics, including means, medians, standard deviations and percentiles, require manual verification before interpretation.
+
+5. Repository Evidence
+
+- SQL: "02_aggregation_joins.sql", "03_segments.sql", "04_trend.sql"
+- CSV: "cluster_band_cells.csv", "daily_compliance.csv", "category_compliance.csv", "kpi_summary.csv"
+- Spreadsheet: "blinkit_sla_statistics.xlsx"
+
+6. Conclusion
+
+Management should prioritize evidence-based interventions in underperforming segments, validate potential root causes and conduct weekly performance reviews. The objective is to achieve at least 80% SLA compliance in every cluster and hour band by the end of the next quarter.
+
+All findings are based on simulated data and do not represent actual Blinkit operations.
